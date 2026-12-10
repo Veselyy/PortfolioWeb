@@ -1,41 +1,14 @@
-import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
-import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { Box, Stack, Typography } from '@mui/material';
+import { MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon, type LucideIcon } from 'lucide-react';
 
 import { EXTERNAL_LINK_PROPS } from '../../constants/links';
 import { useLanguage } from '../../context/useLanguage';
 import { UI_TEXT } from '../../data/uiText';
-import { interactiveScale, linkRow, visuallyHidden } from '../../theme/sharedStyles';
-import { RADIUS } from '../../theme/tokens';
-
-const styles = {
-  list: { width: { xs: '100%', md: '50%' } },
-  anchor: {
-    ...linkRow,
-    ...interactiveScale,
-    textDecoration: 'none',
-    transformOrigin: 'left center',
-  },
-  icon: {
-    color: 'inherit',
-    bgcolor: 'info.main',
-    p: 1,
-    borderRadius: RADIUS.circle,
-    display: 'inline-flex',
-    '&:hover, &:focus-visible': { bgcolor: 'info.main' },
-  },
-  text: {
-    typography: 'body1',
-    textDecoration: 'underline',
-  },
-  visuallyHidden,
-} as const;
 
 const iconByKey = {
-  mail: <MailOutlinedIcon fontSize="small" />,
-  whatsapp: <WhatsAppIcon fontSize="small" />,
-  phone: <PhoneOutlinedIcon fontSize="small" />,
+  mail: MailIcon,
+  whatsapp: MessageCircleIcon,
+  phone: PhoneIcon,
+  location: MapPinIcon,
 } as const;
 
 type ContactItem = {
@@ -52,33 +25,47 @@ type ContactItem = {
   external?: boolean;
 };
 
-/** WhatsApp, e-mail and phone links, each with a round icon. */
-function ContactList({ items }: { items: readonly ContactItem[] }) {
+type ContactListProps = {
+  heading: string;
+  text: string;
+  items: readonly ContactItem[];
+};
+
+function IconTile({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span className="bg-muted group-hover:border-ring flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors">
+      <Icon aria-hidden="true" className="group-hover:text-foreground size-4 transition-colors" />
+    </span>
+  );
+}
+
+/** Heading, a short line and the WhatsApp / e-mail / phone / Google Maps links. */
+function ContactList({ heading, text, items }: ContactListProps) {
   const { lang } = useLanguage();
 
   return (
-    <Stack spacing={2} sx={styles.list}>
-      {items.map((item) => (
-        <Box
-          key={item.key}
-          component="a"
-          href={item.href}
-          sx={styles.anchor}
-          {...(item.external ? EXTERNAL_LINK_PROPS : {})}
-        >
-          <Box sx={styles.icon}>{iconByKey[item.icon]}</Box>
-          <Typography sx={styles.text}>{item.text}</Typography>
-          <Box component="span" sx={styles.visuallyHidden}>
-            {item.purpose}
-          </Box>
-          {item.external && (
-            <Box component="span" sx={styles.visuallyHidden}>
-              {UI_TEXT[lang].newTab}
-            </Box>
-          )}
-        </Box>
-      ))}
-    </Stack>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h3 className="m-0 text-xl font-semibold">{heading}</h3>
+        <p className="text-muted-foreground m-0 max-w-xs text-sm leading-relaxed">{text}</p>
+      </div>
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {items.map((item) => (
+          <li key={item.key}>
+            <a
+              href={item.href}
+              className="group text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex w-fit items-center gap-3 rounded-lg text-sm no-underline transition-colors outline-none focus-visible:ring-[3px]"
+              {...(item.external ? EXTERNAL_LINK_PROPS : {})}
+            >
+              <IconTile icon={iconByKey[item.icon]} />
+              {item.text}
+              <span className="sr-only">{item.purpose}</span>
+              {item.external && <span className="sr-only">{UI_TEXT[lang].newTab}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
