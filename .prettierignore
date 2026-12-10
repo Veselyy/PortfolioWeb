@@ -4,3 +4,4 @@ dist
 # Generated — not ours to format
 pnpm-lock.yaml
 .lighthouseci
+.impeccable
