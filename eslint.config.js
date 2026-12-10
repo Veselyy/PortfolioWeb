@@ -1,7 +1,14 @@
 import reactConfig from 'vesely-dev-config/eslint/react';
+import importX from 'eslint-plugin-import-x';
 
 export default [
   ...reactConfig,
+  {
+    // Node also resolves packages from node_modules in parent folders, so an import missing from
+    // package.json can work locally and then fail on Netlify / CI. Catch it here instead.
+    plugins: { 'import-x': importX },
+    rules: { 'import-x/no-extraneous-dependencies': 'error' },
+  },
   {
     // Playwright fixtures hand a value to the test by calling `use(value)`. The React rule
     // matches on the name alone, so it reads that as a hook called outside a component.

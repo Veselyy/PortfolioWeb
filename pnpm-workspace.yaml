@@ -1,3 +1,7 @@
 onlyBuiltDependencies:
   - esbuild
   - unrs-resolver
+
+# Don't resolve versions published less than a day ago (in minutes): most hijacked npm releases
+# are caught and pulled within hours.
+minimumReleaseAge: 1440
