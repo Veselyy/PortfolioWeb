@@ -1,5 +1,8 @@
-import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
-import { Alert, Box, Button, CircularProgress, Stack } from '@mui/material';
+import { useEffect } from 'react';
+import { Loader2Icon, MailIcon } from 'lucide-react';
+import { toast } from 'sonner';
+
+import { Button } from '@/components/ui/button';
 
 import { CONTACT_FORM } from '../../constants/contactForm';
 import { useLanguage } from '../../context/useLanguage';
@@ -7,15 +10,10 @@ import { CONTACT_FORM_TEXT } from '../../data/contactFormText';
 import { useContactForm } from '../../hooks/useContactForm';
 import ContactField from './ContactField';
 
-const styles = {
-  form: { width: { xs: '100%', md: '50%' } },
-  submitButton: {
-    py: 1.25,
-    borderRadius: 1,
-  },
-} as const;
+/** One toast slot for the form, so a new result replaces the previous one. */
+const STATUS_TOAST_ID = 'contact-form-status';
 
-/** Netlify contact form: status alert, four fields and the submit button. */
+/** Netlify contact form: four fields, the submit button and a toast with the send result. */
 function ContactForm() {
   const { lang } = useLanguage();
   const text = CONTACT_FORM_TEXT[lang];
@@ -24,24 +22,20 @@ function ContactForm() {
   const emailError = values.email.trim().length > 0 && !validation.email;
   const messageError = values.message.trim().length > 0 && !validation.message;
 
+  // The hook goes back to 'idle' as soon as a field is edited, which clears a stale result.
+  useEffect(() => {
+    if (status === 'success') toast.success(text.sent, { id: STATUS_TOAST_ID });
+    else if (status === 'error') toast.error(errorMsg, { id: STATUS_TOAST_ID });
+    else if (status === 'idle') toast.dismiss(STATUS_TOAST_ID);
+  }, [status, errorMsg, text.sent]);
+
   return (
-    <Stack
-      component="form"
+    <form
       name={CONTACT_FORM.netlifyFormName}
       data-netlify="true"
-      sx={styles.form}
-      spacing={2}
+      className="flex w-full flex-col gap-4 md:w-1/2"
       onSubmit={submit}
     >
-      <Box>
-        {status === 'success' && (
-          <Alert severity="success" role="status">
-            {text.sent}
-          </Alert>
-        )}
-        {status === 'error' && <Alert severity="error">{errorMsg}</Alert>}
-      </Box>
-
       <ContactField
         label={text.firstName}
         name="firstName"
@@ -64,30 +58,32 @@ function ContactForm() {
         value={values.email}
         onChange={(value) => setField('email', value)}
         error={emailError}
-        helperText={emailError ? text.emailError : ' '}
+        helperText={emailError ? text.emailError : ''}
       />
       <ContactField
         label={text.message}
         name="message"
         multiline
-        minRows={4}
         value={values.message}
         onChange={(value) => setField('message', value)}
         error={messageError}
-        helperText={messageError ? text.messageError : ' '}
+        helperText={messageError ? text.messageError : ''}
       />
 
       <Button
         type="submit"
-        startIcon={status === 'sending' ? <CircularProgress size={18} /> : <MailOutlinedIcon />}
-        sx={styles.submitButton}
-        variant={canSubmit ? 'contained' : 'outlined'}
-        color="info"
+        size="lg"
+        variant={canSubmit ? 'default' : 'outline'}
         disabled={!canSubmit}
       >
+        {status === 'sending' ? (
+          <Loader2Icon className="animate-spin" aria-hidden="true" />
+        ) : (
+          <MailIcon aria-hidden="true" />
+        )}
         {text.send}
       </Button>
-    </Stack>
+    </form>
   );
 }
 

@@ -18,6 +18,8 @@ const AboutMe = lazy(() => import('./components/AboutMe'));
 const WorkApproach = lazy(() => import('./components/WorkApproach'));
 // Same reasoning for the contact form's inputs — they sit at the very bottom of the page.
 const Footer = lazy(() => import('./components/Footer'));
+// Toasts only show after the contact form is sent, so sonner stays out of the initial bundle too.
+const Toaster = lazy(() => import('./components/ui/sonner').then((m) => ({ default: m.Toaster })));
 
 const styles = {
   container: {
@@ -76,6 +78,9 @@ function App() {
             <Footer />
           </Suspense>
         </Container>
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
       </ThemeModeProvider>
     </LanguageProvider>
   );

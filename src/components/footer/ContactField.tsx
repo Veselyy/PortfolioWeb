@@ -1,4 +1,6 @@
-import { FormControl, FormHelperText, InputLabel, OutlinedInput } from '@mui/material';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 
 type ContactFieldProps = {
   label: string;
@@ -8,18 +10,12 @@ type ContactFieldProps = {
   autoComplete?: string;
   type?: 'text' | 'email';
   multiline?: boolean;
-  minRows?: number;
   error?: boolean;
-  /** Always rendered (a space when there is no error) so the layout does not jump. */
+  /** Validation message; pass '' while there is none. Omit for a field that never shows one. */
   helperText?: string;
 };
 
-/**
- * The outlined-input half of MUI's `TextField`, assembled by hand.
- *
- * `TextField` statically imports `Select` (and with it Menu/Popover/roving-tab-index, ~57 kB
- * of code this form never runs), so the primitives it would render are composed directly.
- */
+/** One labelled, required field of the contact form (shadcn/ui Label + Input or Textarea). */
 function ContactField({
   label,
   name,
@@ -28,30 +24,42 @@ function ContactField({
   autoComplete,
   type = 'text',
   multiline = false,
-  minRows,
   error = false,
-  helperText = ' ',
+  helperText,
 }: ContactFieldProps) {
   const id = `contact-${name}`;
   const helperId = `${id}-helper`;
+  const controlProps = {
+    id,
+    name,
+    autoComplete,
+    required: true,
+    value,
+    'aria-invalid': error,
+    'aria-describedby': helperText === undefined ? undefined : helperId,
+  };
 
   return (
-    <FormControl required error={error} variant="outlined" fullWidth>
-      <InputLabel htmlFor={id}>{label}</InputLabel>
-      <OutlinedInput
-        id={id}
-        name={name}
-        label={label}
-        type={type}
-        autoComplete={autoComplete}
-        multiline={multiline}
-        minRows={minRows}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-describedby={helperId}
-      />
-      <FormHelperText id={helperId}>{helperText}</FormHelperText>
-    </FormControl>
+    <div className="grid gap-2">
+      <Label htmlFor={id} className="gap-1">
+        {label}
+        <span aria-hidden="true">*</span>
+      </Label>
+      {multiline ? (
+        <Textarea
+          {...controlProps}
+          className="min-h-24"
+          onChange={(e) => onChange(e.target.value)}
+        />
+      ) : (
+        <Input {...controlProps} type={type} onChange={(e) => onChange(e.target.value)} />
+      )}
+      {helperText !== undefined && (
+        <p id={helperId} className="text-destructive m-0 text-sm empty:hidden">
+          {helperText}
+        </p>
+      )}
+    </div>
   );
 }
 
