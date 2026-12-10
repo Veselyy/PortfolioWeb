@@ -41,7 +41,7 @@ obsah podle role, o kterou se zrovna hlásím (`?role=frontend|backend|support`)
 - **ESLint** + **typescript-eslint** — lint
 - **Prettier** — formátování
 - **Playwright** — všechny testy (SEO, přístupnost, kontaktní formulář, jazyk, obrázky)
-- **Husky** — git hooky (pre-commit / pre-push, včetně testů před pushnutím)
+- **Husky** — git hooky (pre-commit / pre-push: formát, lint, kontrola CV)
 - **GitHub Actions** — CI (`format:check`, `lint`, `test`, `cv:check`)
 
 ### Nasazení a backend
