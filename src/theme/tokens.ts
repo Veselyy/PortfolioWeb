@@ -67,7 +67,6 @@ export const LAYOUT = {
   containerMaxWidth: '1200px',
   /** Vertical gap between the big page blocks (navbar, header, sections, footer). */
   sectionGap: { xs: 4, md: 6 },
-  dividerWidth: '40%',
 } as const;
 
 export const EFFECTS = {

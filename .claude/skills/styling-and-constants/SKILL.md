@@ -15,8 +15,10 @@ component's local `styles` object only composes them plus its own one-off layout
 
 The site is moving from MUI to shadcn/ui. Until it is done:
 
-- **shadcn parts** (so far the whole contact section: `Footer.tsx` and `footer/`) use
-  the components in `src/components/ui/` (add new ones with `pnpm dlx shadcn add <name>`),
+- **shadcn parts** (so far the whole contact section, `Footer.tsx` and `footer/`, and the
+  `Separator`s between sections in `App.tsx`) use
+  the components in `src/components/ui/` (add new ones with `pnpm dlx shadcn add <name>`;
+  check the result, as the CLI once imported `cn` from an npm package instead of `@/lib/utils`),
   Tailwind classes in `className` and `lucide-react` icons. Import them via the `@/` alias.
 - **Colours for shadcn** are the CSS variables in `src/index.css` (`--background`, `--primary`,
   `--destructive`, …). They mirror `PALETTE` in `tokens.ts`: change a colour in both places.
