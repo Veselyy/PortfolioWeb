@@ -6,7 +6,7 @@
  */
 export const UI_TEXT = {
   cs: {
-    skipLink: 'Přeskočit na obsah',
+    skipLink: 'Přejít na obsah',
     nav: {
       landmark: 'Navigace',
       open: 'Otevřít navigaci',
