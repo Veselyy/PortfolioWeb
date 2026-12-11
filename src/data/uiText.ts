@@ -26,6 +26,7 @@ export const UI_TEXT = {
       whatsapp: '(kontaktovat přes WhatsApp)',
       email: '(napsat e-mail)',
       phone: '(zavolat)',
+      location: '(zobrazit v Google Mapách)',
     },
     /** Screen-reader-only suffix for links with `target="_blank"`. */
     newTab: '(otevře se v novém okně)',
@@ -47,6 +48,7 @@ export const UI_TEXT = {
       whatsapp: '(contact via WhatsApp)',
       email: '(send an email)',
       phone: '(call)',
+      location: '(show on Google Maps)',
     },
     newTab: '(opens in a new tab)',
     references: 'References',

@@ -35,9 +35,9 @@ export class ContactForm {
   readonly message: Locator;
   readonly submitButton: Locator;
 
-  /** Polite success alert (`role="status"`). */
+  /** Success toast (sonner). */
   readonly successAlert: Locator;
-  /** Assertive failure alert (`role="alert"`). */
+  /** Failure toast (sonner). */
   readonly errorAlert: Locator;
 
   constructor(page: Page) {
@@ -52,15 +52,15 @@ export class ContactForm {
     this.message = page.getByLabel(/Zpráva/);
     this.submitButton = page.getByRole('button', { name: /Odeslat|Send/ });
 
-    this.successAlert = page.getByRole('status');
-    this.errorAlert = page.getByRole('alert');
+    this.successAlert = page.locator('[data-sonner-toast][data-type="success"]');
+    this.errorAlert = page.locator('[data-sonner-toast][data-type="error"]');
   }
 
   field(name: FieldName): Locator {
     return this[name];
   }
 
-  /** The `FormHelperText` under a field — carries the inline validation error, or a blank space. */
+  /** The text under a field — carries the inline validation error, or is empty. */
   helperText(name: FieldName): Locator {
     return this.page.locator(`#contact-${name}-helper`);
   }

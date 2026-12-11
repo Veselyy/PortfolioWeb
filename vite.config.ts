@@ -3,6 +3,7 @@ import fs from 'node:fs';
 
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 import { SEO_CONTENT } from './src/data/seoContent';
 
@@ -65,6 +66,8 @@ export default defineConfig(({ mode }) => {
       react({ babel: { plugins: [['babel-plugin-react-compiler', {}]] } }),
       seoHtmlPlugin(isOpenToWork),
       robotsHeaderPlugin(),
+      tailwindcss(),
     ],
+    resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
   };
 });

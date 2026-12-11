@@ -10,11 +10,13 @@ import { CONTACT_FORM } from '../constants/contactForm';
 
 export const CONTACT_FORM_TEXT = {
   cs: {
+    heading: 'Pošli zprávu',
+    intro: 'Odpovím ti na e-mail, který vyplníš.',
     firstName: 'Jméno',
     lastName: 'Příjmení',
     email: 'Email',
     message: 'Zpráva',
-    send: 'Odeslat',
+    send: 'Odeslat zprávu',
 
     emailError: 'Zadej platný email.',
     messageError: `Zpráva musí mít aspoň ${CONTACT_FORM.messageMinLength} znaků.`,
@@ -25,11 +27,13 @@ export const CONTACT_FORM_TEXT = {
     sendFailed: 'Nepodařilo se odeslat.',
   },
   en: {
+    heading: 'Send a message',
+    intro: "I'll reply to the email address you enter.",
     firstName: 'First name',
     lastName: 'Last name',
     email: 'Email',
     message: 'Message',
-    send: 'Send',
+    send: 'Send a message',
 
     emailError: 'Enter a valid email.',
     messageError: `Message must be at least ${CONTACT_FORM.messageMinLength} characters.`,

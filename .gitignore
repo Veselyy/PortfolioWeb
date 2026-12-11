@@ -42,3 +42,4 @@ portfolioweb_context/
 
 # Lighthouse CI
 /.lighthouseci/
+.claude/settings.local.json

@@ -11,6 +11,29 @@ Components don't hold magic values and don't hold content: no text, labels, aria
 `.md?raw` imports inside `src/components/` — they read everything from `src/data/` by `lang`. Every shared or meaningful value has one home; the
 component's local `styles` object only composes them plus its own one-off layout.
 
+## MUI and shadcn/ui side by side
+
+The site is moving from MUI to shadcn/ui. Until it is done:
+
+- **shadcn parts** (so far the whole contact section, `Footer.tsx` and `footer/`, and the
+  `Separator`s between sections in `App.tsx`) use
+  the components in `src/components/ui/` (add new ones with `pnpm dlx shadcn add <name>`;
+  check the result, as the CLI once imported `cn` from an npm package instead of `@/lib/utils`),
+  Tailwind classes in `className` and `lucide-react` icons. Import them via the `@/` alias.
+- **Colours for shadcn** are the CSS variables in `src/index.css` (`--background`, `--primary`,
+  `--destructive`, …). They mirror `PALETTE` in `tokens.ts`: change a colour in both places.
+  Use the Tailwind names (`bg-primary`, `text-destructive`), never a hex value in `className`.
+- **Breakpoints** in Tailwind match MUI (`sm` 600, `md` 900, `lg` 1200, `xl` 1536).
+- Tailwind runs **without preflight** (it would restyle MUI). Plain elements in shadcn parts keep
+  browser defaults, so reset them yourself (e.g. `m-0` on a `<p>`). The `[data-slot]` reset in
+  `index.css` already covers the `ui/` components.
+- Dark mode: `ThemeModeProvider` toggles the `.dark` class on `<html>`; use `dark:` variants.
+- Don't mix in one component: a shadcn part doesn't use `sx`/MUI components, an MUI part doesn't
+  use Tailwind classes.
+- Inside an MUI `Stack` (e.g. `PageSection`), the Stack's own CSS resets its children's margins
+  and wins over Tailwind, so `mx-auto` does nothing there: centre a child with `self-center`.
+- Texts still come from `src/data/` and constants from `src/constants/`, in both worlds.
+
 ## Where does the value go?
 
 | Value                                                                                                                               | File                                                                                                     |

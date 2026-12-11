@@ -26,15 +26,22 @@
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^9.0.0",
     "@mui/material": "^9.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
     "mui-markdown": "^2.1.1",
+    "radix-ui": "^1.8.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-scroll": "^1.9.3"
+    "react-scroll": "^1.9.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.62.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -46,6 +53,7 @@
     "eslint-plugin-import-x": "^4.19.0",
     "husky": "^9.1.7",
     "prettier": "^3.8.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.2",
     "vesely-dev-config": "git+https://github.com/Veselyy/vesely-dev-config.git",
     "vite": "^7.3.7"
