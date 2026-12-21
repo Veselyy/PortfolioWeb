@@ -27,28 +27,29 @@ type ContactItem = {
 
 type ContactListProps = {
   heading: string;
-  text: string;
   items: readonly ContactItem[];
 };
 
 function IconTile({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span className="bg-muted group-hover:border-ring flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors">
-      <Icon aria-hidden="true" className="group-hover:text-foreground size-4 transition-colors" />
+      <Icon
+        aria-hidden="true"
+        strokeWidth={1.5}
+        absoluteStrokeWidth
+        className="group-hover:text-foreground size-4 transition-colors"
+      />
     </span>
   );
 }
 
-/** Heading, a short line and the WhatsApp / e-mail / phone / Google Maps links. */
-function ContactList({ heading, text, items }: ContactListProps) {
+/** Heading and the WhatsApp / e-mail / phone / Google Maps links. */
+function ContactList({ heading, items }: ContactListProps) {
   const { lang } = useLanguage();
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h3 className="m-0 text-xl font-semibold">{heading}</h3>
-        <p className="text-muted-foreground m-0 max-w-xs text-sm leading-relaxed">{text}</p>
-      </div>
+      <h3 className="m-0 text-lg font-semibold">{heading}</h3>
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {items.map((item) => (
           <li key={item.key}>

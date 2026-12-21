@@ -12,15 +12,11 @@ function Footer() {
 
   return (
     <PageSection id={SECTION_IDS.contact} title={content.title} component="footer">
-      <p className="text-muted-foreground max-w-md self-center text-center">
-        {content.description}
-      </p>
-      <div className="grid w-full max-w-5xl items-start gap-10 self-center md:grid-cols-2">
-        <ContactList
-          heading={content.direct.heading}
-          text={content.direct.text}
-          items={content.contactItems}
-        />
+      <div className="grid w-full items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="flex flex-col gap-8">
+          <p className="text-muted-foreground m-0 max-w-md text-pretty">{content.description}</p>
+          <ContactList heading={content.direct.heading} items={content.contactItems} />
+        </div>
         <ContactForm />
       </div>
     </PageSection>

@@ -4,10 +4,9 @@ import { UI_TEXT } from './uiText';
 export const FOOTER_CONTENT = {
   cs: {
     title: 'Ozvi se mi',
-    description: 'Máš nápad na projekt, pracovní nabídku nebo jen otázku? Napiš mi, rád se ozvu.',
+    description: 'Rád proberu projekt, pracovní nabídku i obyčejnou otázku.',
     direct: {
       heading: 'Přímý kontakt',
-      text: 'Když se ti nechce vyplňovat formulář.',
     },
     contactItems: [
       {
@@ -44,11 +43,9 @@ export const FOOTER_CONTENT = {
   },
   en: {
     title: 'Get in touch',
-    description:
-      "Got a project idea, a job offer or just a question? Write to me and I'll get back to you.",
+    description: 'Happy to talk about a project, a job offer or just a question.',
     direct: {
       heading: 'Direct contact',
-      text: "If you'd rather skip the form.",
     },
     contactItems: [
       {

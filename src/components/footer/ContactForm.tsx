@@ -34,10 +34,7 @@ function ContactForm() {
       data-slot="contact-form-card"
       className="bg-card text-card-foreground flex flex-col gap-5 rounded-2xl border p-6 sm:p-8"
     >
-      <div>
-        <h3 className="m-0 mb-0.5 text-lg font-semibold">{text.heading}</h3>
-        <p className="text-muted-foreground m-0 text-sm">{text.intro}</p>
-      </div>
+      <h3 className="m-0 text-lg font-semibold">{text.heading}</h3>
 
       <div
         aria-hidden="true"
@@ -89,7 +86,7 @@ function ContactForm() {
         <Button
           type="submit"
           size="lg"
-          className="group w-fit px-8"
+          className="group w-fit pr-7.5 pl-8"
           variant={canSubmit ? 'default' : 'outline'}
           disabled={!canSubmit}
         >

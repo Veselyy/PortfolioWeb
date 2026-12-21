@@ -48,7 +48,7 @@ export class ContactForm {
     this.form = page.locator('footer form[name="contact"]');
     this.firstName = page.getByLabel(/Jméno/);
     this.lastName = page.getByLabel(/Příjmení/);
-    this.email = page.getByLabel(/Email/);
+    this.email = page.getByLabel(/E-?mail/);
     this.message = page.getByLabel(/Zpráva/);
     this.submitButton = page.getByRole('button', { name: /Odeslat|Send/ });
 
