@@ -86,7 +86,7 @@ function ContactForm() {
         <Button
           type="submit"
           size="lg"
-          className="group w-fit pr-7.5 pl-8"
+          className="group w-fit self-center pr-7.5 pl-8 sm:self-start"
           variant={canSubmit ? 'default' : 'outline'}
           disabled={!canSubmit}
         >
