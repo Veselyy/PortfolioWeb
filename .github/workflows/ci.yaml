@@ -43,6 +43,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - uses: grafana/setup-k6-action@v1
+        with:
+          browser: true
 
       - run: pnpm run build
       - run: sh scripts/run-web-vitals.sh
