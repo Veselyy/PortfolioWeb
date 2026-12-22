@@ -40,5 +40,3 @@ portfolioweb_context/
 /blob-report/
 /playwright/.cache/
 
-# Lighthouse CI
-/.lighthouseci/

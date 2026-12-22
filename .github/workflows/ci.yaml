@@ -25,9 +25,9 @@ jobs:
       - run: pnpm run test
       - run: pnpm run cv:check
 
-  lighthouse:
-    # Perf budgets are asserted against the production build (see lighthouserc.json).
-    # Only on PRs and main — a full Lighthouse run per feature-branch push isn't worth the minutes.
+  web-vitals:
+    # Core Web Vitals budgets (see test/perf/web-vitals.js) against the production build.
+    # Only on PRs and main — a browser run per feature-branch push isn't worth the minutes.
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -42,18 +42,7 @@ jobs:
           version: 10.33.0
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
-        env:
-          # Lighthouse audits this as a stand-in for the real production build, which is the
-          # only deploy context vite.config.ts marks indexable — without this, the noindex
-          # meta tag added for non-production contexts fails the SEO category assertion.
-          CONTEXT: production
-      - run: pnpm exec lhci autorun
+      - uses: grafana/setup-k6-action@v1
 
-      - name: Upload Lighthouse reports
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: lighthouse-reports
-          path: .lighthouseci/reports/
-          retention-days: 14
+      - run: pnpm run build
+      - run: sh scripts/run-web-vitals.sh

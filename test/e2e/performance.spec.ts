@@ -3,9 +3,9 @@ import { TAG } from './tags';
 
 /**
  * The loading hints that decide how fast the page paints. The budgets they serve are
- * asserted by Lighthouse (`lighthouserc.json`, `pnpm test:perf`); this only pins the markup
+ * asserted by k6 (`test/perf/web-vitals.js`, `pnpm test:perf`); this only pins the markup
  * those budgets depend on, which is cheap to break in a refactor and invisible until a
- * Lighthouse run catches it.
+ * k6 run catches it.
  */
 test.describe('Image loading hints', { tag: TAG.perf }, () => {
   test.beforeEach(async ({ homePage }) => {

@@ -5,3 +5,7 @@ onlyBuiltDependencies:
 # Don't resolve versions published less than a day ago (in minutes): most hijacked npm releases
 # are caught and pulled within hours.
 minimumReleaseAge: 1440
+
+# mui-markdown > mermaid pins a vulnerable katex.
+overrides:
+  katex: '>=0.18.2'

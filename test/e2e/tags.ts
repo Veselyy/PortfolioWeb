@@ -12,6 +12,6 @@ export const TAG = {
   a11y: '@a11y',
   /** Head tags, structured data and what the language toggle does to them. */
   seo: '@seo',
-  /** Loading hints that decide how fast the page paints. Budgets themselves live in Lighthouse. */
+  /** Loading hints that decide how fast the page paints. Budgets themselves live in test/perf/web-vitals.js. */
   perf: '@perf',
 } as const;
