@@ -21,6 +21,8 @@ export function ThemeModeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.localStorage.setItem(THEME_MODE_STORAGE_KEY, mode);
+    // shadcn/ui components read their dark palette from this class (see index.css).
+    document.documentElement.classList.toggle('dark', mode === 'dark');
   }, [mode]);
 
   return (

@@ -3,6 +3,109 @@
  * only holds what has to be plain CSS.
  */
 
+/* Tailwind for the shadcn/ui components (src/components/ui). Preflight is left out on purpose:
+   it would restyle the plain elements MUI renders. The few resets shadcn relies on are below. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:is(.dark *));
+
+/* Same breakpoints as MUI, so `md:` switches together with the MUI layout around it. */
+@theme {
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1536px;
+  --breakpoint-2xl: initial;
+}
+
+/* shadcn colour variables, mirroring PALETTE in src/theme/tokens.ts and MUI's default text,
+   divider, input-border and error colours. ThemeModeProvider toggles the `.dark` class. */
+:root {
+  --radius: 0.625rem;
+  --background: #f5f7fa;
+  --foreground: rgb(0 0 0 / 0.87);
+  --card: #fafbfd;
+  --card-foreground: rgb(0 0 0 / 0.87);
+  --popover: #fafbfd;
+  --popover-foreground: rgb(0 0 0 / 0.87);
+  --primary: #87ceeb;
+  --primary-foreground: rgb(0 0 0 / 0.87);
+  --secondary: rgb(0 0 0 / 0.04);
+  --secondary-foreground: rgb(0 0 0 / 0.87);
+  --muted: rgb(0 0 0 / 0.04);
+  --muted-foreground: rgb(0 0 0 / 0.6);
+  --accent: rgb(0 0 0 / 0.04);
+  --accent-foreground: rgb(0 0 0 / 0.87);
+  --destructive: #d32f2f;
+  --border: rgb(0 0 0 / 0.12);
+  --input: rgb(0 0 0 / 0.23);
+  --ring: #0f6a99;
+}
+
+.dark {
+  --background: #151518;
+  --foreground: #fff;
+  --card: #1b1c20;
+  --card-foreground: #fff;
+  --popover: #1b1c20;
+  --popover-foreground: #fff;
+  --primary: #1e4e8c;
+  --primary-foreground: #fff;
+  --secondary: rgb(255 255 255 / 0.08);
+  --secondary-foreground: #fff;
+  --muted: rgb(255 255 255 / 0.08);
+  --muted-foreground: rgb(255 255 255 / 0.7);
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #fff;
+  --destructive: #f44336;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.23);
+  --ring: #7ab8ea;
+}
+
+@theme inline {
+  --font-sans: var(--font-family-base);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* The part of preflight the shadcn components need, scoped to them (they all carry data-slot). */
+@layer base {
+  [data-slot] {
+    border: 0 solid var(--border);
+    font: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  button[data-slot] {
+    background-color: transparent;
+    cursor: pointer;
+  }
+}
+
 :root {
   /* Single source of the font stack: html/body below and the MUI theme (tokens.ts FONT_FAMILY)
      both read this variable. The @font-face rules are in fonts.css. */

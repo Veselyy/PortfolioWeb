@@ -38,4 +38,8 @@ export const CONTACT = {
     address: EMAIL,
     href: `mailto:${EMAIL}`,
   },
+  location: {
+    // Google's documented Maps URL for a search; works in the browser and opens the app on phones.
+    mapsHref: 'https://www.google.com/maps/search/?api=1&query=Brno%2C%20Czechia',
+  },
 } as const;

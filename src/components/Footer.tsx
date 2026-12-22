@@ -1,5 +1,3 @@
-import { Stack } from '@mui/material';
-
 import { SECTION_IDS } from '../constants/sections';
 import { useLanguage } from '../context/useLanguage';
 import { FOOTER_CONTENT } from '../data/footerContent';
@@ -7,24 +5,20 @@ import PageSection from './common/PageSection';
 import ContactForm from './footer/ContactForm';
 import ContactList from './footer/ContactList';
 
-const styles = {
-  content: {
-    gap: { xs: 5, md: 2 },
-    flexDirection: { xs: 'column', md: 'row' },
-  },
-} as const;
-
-/** Contact section at the bottom of the page: contact links beside the contact form. */
+/** Contact section at the bottom of the page: direct contacts beside the message form. */
 function Footer() {
   const { lang } = useLanguage();
   const content = FOOTER_CONTENT[lang];
 
   return (
     <PageSection id={SECTION_IDS.contact} title={content.title} component="footer">
-      <Stack sx={styles.content}>
-        <ContactList items={content.contactItems} />
+      <div className="grid w-full items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="flex flex-col gap-8">
+          <p className="text-muted-foreground m-0 max-w-md text-pretty">{content.description}</p>
+          <ContactList heading={content.direct.heading} items={content.contactItems} />
+        </div>
         <ContactForm />
-      </Stack>
+      </div>
     </PageSection>
   );
 }

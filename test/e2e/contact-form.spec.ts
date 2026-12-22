@@ -126,7 +126,7 @@ test.describe('Contact form — submission', { tag: TAG.regression }, () => {
     await expect(form.message).toHaveValue('');
   });
 
-  test('announces success politely, with no assertive alert alongside it', async ({ homePage }) => {
+  test('shows a success toast, with no error toast alongside it', async ({ homePage }) => {
     const form = homePage.contactForm;
     await form.stubSubmit({ status: 200 });
 
@@ -137,7 +137,7 @@ test.describe('Contact form — submission', { tag: TAG.regression }, () => {
     await expect(form.errorAlert).toHaveCount(0);
   });
 
-  test('reports the HTTP status assertively when the server rejects the post', async ({
+  test('reports the HTTP status in an error toast when the server rejects the post', async ({
     homePage,
   }) => {
     const form = homePage.contactForm;
@@ -160,7 +160,7 @@ test.describe('Contact form — submission', { tag: TAG.regression }, () => {
     await expect(form.errorAlert).toHaveText(TEXT.sendFailed);
   });
 
-  test('clears the error alert once the user edits a field again', async ({ homePage }) => {
+  test('clears the error toast once the user edits a field again', async ({ homePage }) => {
     const form = homePage.contactForm;
     await form.stubSubmit({ status: 500 });
 

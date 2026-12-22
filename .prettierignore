@@ -3,5 +3,7 @@ dist
 
 # Generated — not ours to format
 pnpm-lock.yaml
+.lighthouseci
+.impeccable
 
 k6-summary.json
