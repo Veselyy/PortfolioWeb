@@ -40,5 +40,6 @@ portfolioweb_context/
 /blob-report/
 /playwright/.cache/
 
-# Lighthouse CI
-/.lighthouseci/
+
+# k6 summary
+/k6-summary.json

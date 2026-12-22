@@ -3,4 +3,5 @@ dist
 
 # Generated — not ours to format
 pnpm-lock.yaml
-.lighthouseci
+
+k6-summary.json
