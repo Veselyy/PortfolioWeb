@@ -3,3 +3,5 @@ dist
 
 # Generated — not ours to format
 pnpm-lock.yaml
+
+k6-summary.json

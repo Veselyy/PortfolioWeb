@@ -5,4 +5,4 @@ pnpm exec vite preview --port 4173 --strictPort &
 SERVER=$!
 trap 'kill $SERVER' EXIT
 until curl -sf http://localhost:4173 >/dev/null; do sleep 0.5; done
-k6 run test/perf/web-vitals.js
+k6 run --summary-export=k6-summary.json test/perf/web-vitals.js

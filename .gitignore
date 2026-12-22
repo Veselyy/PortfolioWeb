@@ -40,3 +40,6 @@ portfolioweb_context/
 /blob-report/
 /playwright/.cache/
 
+
+# k6 summary
+/k6-summary.json
