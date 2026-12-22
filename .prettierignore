@@ -5,3 +5,5 @@ dist
 pnpm-lock.yaml
 .lighthouseci
 .impeccable
+
+k6-summary.json

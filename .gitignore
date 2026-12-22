@@ -43,3 +43,6 @@ portfolioweb_context/
 # Lighthouse CI
 /.lighthouseci/
 .claude/settings.local.json
+
+# k6 summary
+/k6-summary.json

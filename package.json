@@ -14,7 +14,7 @@
     "test": "playwright test",
     "test:smoke": "playwright test --grep @smoke",
     "test:ui": "playwright test --ui",
-    "test:perf": "pnpm build && lhci autorun",
+    "test:perf": "pnpm build && sh scripts/run-web-vitals.sh",
     "cv:generate": "node --experimental-strip-types scripts/generate-cv.ts",
     "cv:pdf": "sh scripts/export-cv-pdf.sh",
     "cv:check": "sh scripts/check-cv-sync.sh",
@@ -39,7 +39,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
-    "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.12.2",
