@@ -12,3 +12,11 @@ overrides:
   basic-ftp: '>=6.2.4'
   katex: '>=0.18.2'
   '@lhci/cli>uuid': '^11.1.1'
+  'chromium-bidi>zod': '^4.6.6'
+
+# extract-zip has no patched release. Only @puppeteer/browsers uses it, to unpack a downloaded
+# Chrome, and Lighthouse CI uses the Chrome that is already installed, so it never runs here.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-jmr9-qjv8-65gv
+    - GHSA-7pqw-9j4j-h8q3
