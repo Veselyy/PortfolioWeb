@@ -5,3 +5,10 @@ onlyBuiltDependencies:
 # Don't resolve versions published less than a day ago (in minutes): most hijacked npm releases
 # are caught and pulled within hours.
 minimumReleaseAge: 1440
+
+# Transitive vulnerabilities whose parents (@lhci/cli, mui-markdown) haven't bumped them yet.
+overrides:
+  tmp: '>=0.2.6'
+  basic-ftp: '>=6.2.4'
+  katex: '>=0.18.2'
+  '@lhci/cli>uuid': '^11.1.1'
