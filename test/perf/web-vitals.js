@@ -1,6 +1,6 @@
 import { browser } from 'k6/browser';
 
-// Google's "good" Core Web Vitals thresholds, judged on the median of 5 runs.
+// Google's "good" Core Web Vitals thresholds, judged at the 75th percentile of 5 runs like Search does.
 // INP needs a user interaction, so it isn't measured on a plain page load.
 export const options = {
   scenarios: {
@@ -12,10 +12,10 @@ export const options = {
     },
   },
   thresholds: {
-    browser_web_vital_lcp: ['med<2500'],
-    browser_web_vital_cls: ['med<0.1'],
-    browser_web_vital_fcp: ['med<1800'],
-    browser_web_vital_ttfb: ['med<800'],
+    browser_web_vital_lcp: ['p(75)<2500'],
+    browser_web_vital_cls: ['p(75)<0.1'],
+    browser_web_vital_fcp: ['p(75)<1800'],
+    browser_web_vital_ttfb: ['p(75)<800'],
   },
 };
 
